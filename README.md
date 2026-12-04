@@ -49,30 +49,8 @@ agent replies in the same chat.
 
 ## Quick start
 
-Requires Python 3.12 or newer ([python.org/downloads](https://www.python.org/downloads/); on
-Windows, tick "Add python.exe to PATH" in the installer).
-
-### Easiest: double-click
-
-Download or clone the repository, then double-click:
-
-| Windows | macOS |
-|---|---|
-| **`easystart.bat`** | **`easystart.command`** |
-
-The first start installs everything into a private `.venv` folder and takes a minute or two;
-later starts take a few seconds. The site opens at **http://localhost:8000** with demo accounts
-and sample conversations loaded. Keep the window open while you use the site; close it (or
-press Ctrl+C) to stop. If port 8000 is busy, the next free port is used and shown. To wipe the
-demo data and start fresh, run `easystart.bat --reset` (or `./easystart.command --reset`).
-
-If macOS says the file can't be opened, right-click it and choose **Open**, or allow it in
-**System Settings > Privacy & Security**. You can also run `bash easystart.command` in
-Terminal (this works on Linux too).
-
-### Manual setup
-
-Full instructions, including Docker and PostgreSQL, are in [docs/install.md](docs/install.md).
+Requires Python 3.12 or newer. Full instructions, including Docker and PostgreSQL, are in
+[docs/install.md](docs/install.md).
 
 **Windows (PowerShell)**
 ```powershell

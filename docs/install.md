@@ -21,30 +21,6 @@ It runs three ways:
 
 ## 1. Local Python
 
-### One-click start
-
-Double-click **`easystart.bat`** (Windows) or **`easystart.command`** (macOS; on Linux run
-`bash easystart.command`). Both find Python 3.12 or newer and run `scripts/easystart.py`, which
-does every step below and skips the ones already done:
-
-1. Creates the `.venv` virtual environment.
-2. Installs `requirements.txt` (again only when that file changes).
-3. Creates `.env` from `.env.example` with a newly generated `SECRET_KEY`.
-4. Creates or upgrades the database, creates the demo accounts, and adds sample
-   conversations if there are none yet.
-5. Starts the server, waits for `/health`, and opens http://localhost:8000.
-
-A first start takes about a minute on a typical connection; later starts take about five
-seconds. Options: `--port 8080`, `--reset` (delete the local database first), `--no-browser`.
-If the app is already running, the launcher just opens the browser. If another program has
-the port, the next free port is used and printed.
-
-On macOS, a downloaded `.command` file may be blocked the first time: right-click it and
-choose **Open**, or allow it under **System Settings > Privacy & Security**.
-
-To set up by hand instead (for development, with the test and lint tools), follow the steps
-below.
-
 ### Install
 
 **Windows (PowerShell)**

@@ -8,10 +8,9 @@ Timberwick Support has two sides in one web app:
 - **Support agents** and **support leads** work tickets, maintain the knowledge base, and watch
   how the assistant is doing.
 
-Open the app at the address your administrator gives you. To run it yourself, double-click
-`easystart.bat` (Windows) or `easystart.command` (macOS) and it opens at http://localhost:8000.
-It works in current versions of Chrome, Edge, Firefox, and Safari, on desktop and mobile, and
-follows your device's light or dark mode.
+Open the app at the address your administrator gives you (http://localhost:8000 when running
+it yourself). It works in current versions of Chrome, Edge, Firefox, and Safari, on desktop
+and mobile, and follows your device's light or dark mode.
 
 ## Signing in
 

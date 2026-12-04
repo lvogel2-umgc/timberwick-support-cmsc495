@@ -40,8 +40,6 @@ First production release.
 - **Docker image**, `docker-compose.yml` (app + PostgreSQL), GitHub Actions CI with Python
   3.12/3.13 matrix, PostgreSQL job, load benchmark, Docker build and GHCR publishing, and a tag-
   based release workflow.
-- One-click local start: `easystart.bat` (Windows) and `easystart.command` (macOS) set up the
-  environment, demo data, and server, then open the browser.
 - `scripts/benchmark.py`, and documentation: install guide, user manual, AI design and
   evaluation, quality report, CI/CD guide, contributing guide.
 
