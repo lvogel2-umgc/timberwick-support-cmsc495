@@ -1,0 +1,41 @@
+# Author: Jacob Wills-Brennan
+# Local production-like stack: the app plus PostgreSQL.
+#   docker compose up --build        then open http://localhost:8000
+# Demo accounts and sample conversations are created on first start.
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: timberwick
+      POSTGRES_USER: timberwick
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-timberwick-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U timberwick -d timberwick"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    image: timberwick-support:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://timberwick:${POSTGRES_PASSWORD:-timberwick-local-only}@db:5432/timberwick
+      SECRET_KEY: ${SECRET_KEY:-local-compose-secret-key-change-me-0123456789}
+      CONFIDENCE_THRESHOLD: "0.60"
+      AI_REPLY_MODE: ${AI_REPLY_MODE:-extractive}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    command: >
+      sh -c "python -m app.seed --sample-data-once &&
+             exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --proxy-headers"
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

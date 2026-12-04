@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Author: Luke Vogel. Single-page web app for customers and support agents. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Timberwick Support</title>
+    <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <script type="module" src="/static/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar" id="topbar" hidden></header>
+    <main id="main" tabindex="-1">
+      <div class="boot" id="boot">
+        <img src="/static/img/logo.svg" alt="" width="48" height="48" />
+        <p>Loading Timberwick Support…</p>
+      </div>
+    </main>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <noscript>Timberwick Support needs JavaScript. The API is available at /docs.</noscript>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Timberwick Outfitters">
+  <rect width="64" height="64" rx="14" fill="#2f5d46"/>
+  <path d="M32 11 13 47h38z" fill="#f4efe6"/>
+  <path d="M32 24 23 41h18z" fill="#2f5d46"/>
+  <path d="M32 33 28 41h8z" fill="#d98e04"/>
+  <rect x="11" y="47" width="42" height="4" rx="2" fill="#f4efe6"/>
+</svg>
