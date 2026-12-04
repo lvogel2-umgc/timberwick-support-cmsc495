@@ -1,8 +1,12 @@
 {
+  "author": "Belqis Wahidi",
+  "description": "Approved help articles. Imported into the articles table on first startup; after that, articles are managed and approved in the agent console.",
+  "version": "1.0",
   "articles": [
     {
       "article_id": "d0159aff-1201-53a0-94b1-95ccc64d9469",
       "title": "Return policy",
+      "category": "returns",
       "body": "Unused items in original condition can be returned within 60 days of delivery for a full refund. Used gear can be returned within 30 days if it has a defect. Clearance items and opened fuel canisters are final sale.",
       "questions": [
         "What is your return policy?",
@@ -11,36 +15,56 @@
         "Can I return gear I already used?",
         "Are clearance items returnable?",
         "How long do I have to send something back?",
-        "Can I return an item I never opened?"
+        "Can I return an item I never opened?",
+        "What is the return window?",
+        "Is there a deadline to return items?",
+        "Can I return something that is defective after I used it?",
+        "Do you accept returns on unworn clothing?",
+        "Is anything final sale?",
+        "Can I return boots I already wore outside?",
+        "Can I return shoes that have been worn?",
+        "Can I send back something I wore once?"
       ]
     },
     {
       "article_id": "078aeaf7-7e42-5732-861a-c6fdf42eeddd",
       "title": "How to start a return",
+      "category": "returns",
       "body": "To start a return, open the Orders page, choose the order, and select Return Items. Print the prepaid shipping label and drop the package at any carrier location, or bring the item to any Timberwick Outfitters store.",
       "questions": [
         "How do I start a return?",
         "How do I send an item back?",
         "Where do I get a return label?",
         "Can I return an online order in a store?",
-        "What are the steps to return something?"
+        "What are the steps to return something?",
+        "How do I ship something back to you?",
+        "Do you provide a free return shipping label?",
+        "Can I mail a return or do I need to go to a store?",
+        "Where do I drop off a return package?",
+        "How do I return an item I ordered online?"
       ]
     },
     {
       "article_id": "6efda4fd-2568-5404-bb5a-7682a422bc2e",
       "title": "Refund timing",
+      "category": "returns",
       "body": "Refunds go back to your original payment method within 5 to 7 business days after we receive and inspect your return. You will get an email when the refund is issued.",
       "questions": [
         "When will I get my refund?",
         "How long do refunds take?",
         "I returned an item, where is my money?",
         "How will I be refunded?",
-        "When does the refund show up on my card?"
+        "When does the refund show up on my card?",
+        "How many days does a refund take?",
+        "When will my return be credited to my account?",
+        "My refund hasn't shown up yet",
+        "Do you refund to the card I paid with?"
       ]
     },
     {
       "article_id": "e9327ee9-cbf8-5b51-b6e8-c88fd7a58cc2",
       "title": "Tracking an order",
+      "category": "orders",
       "body": "Every shipped order gets a tracking number by email. You can also see tracking on the Orders page. Tracking can take up to 24 hours to update after the label is created.",
       "questions": [
         "Where is my order?",
@@ -49,108 +73,148 @@
         "My tracking has not updated",
         "Has my order shipped yet?",
         "Where is my package right now?",
-        "When will my order arrive?"
+        "When will my order arrive?",
+        "Where can I find my tracking information?",
+        "How do I check the status of my shipment?",
+        "Why hasn't my tracking updated?"
       ]
     },
     {
       "article_id": "939c55ea-544f-5880-98b3-a898f67f5ead",
       "title": "Shipping options and costs",
+      "category": "orders",
       "body": "Standard shipping takes 3 to 5 business days and is free on orders over $75. Expedited shipping takes 2 business days for $12. Overnight shipping is $25 and must be ordered before 1 PM Eastern.",
       "questions": [
         "How much is shipping?",
         "Do you offer free shipping?",
         "How long does shipping take?",
         "Can I get overnight delivery?",
-        "What shipping options are there?"
+        "What shipping options are there?",
+        "What does standard shipping cost?",
+        "How much do you charge for delivery?",
+        "How much do I need to spend for free shipping?",
+        "What are your shipping rates?",
+        "Do you have two-day shipping?"
       ]
     },
     {
       "article_id": "d5d37458-cdef-5879-894b-d229a5e5627e",
       "title": "Changing or canceling an order",
+      "category": "orders",
       "body": "Orders can be changed or canceled within 1 hour of being placed from the Orders page. After that, the order is sent to our warehouse and cannot be changed, but you can return it after delivery.",
       "questions": [
         "How do I cancel my order?",
         "Can I change my order?",
         "I ordered the wrong size, can I fix my order?",
         "Can I add an item to my order?",
-        "Can I change the shipping address on my order?"
+        "Can I change the shipping address on my order?",
+        "I just placed an order and need to change it",
+        "Can I edit my order after checkout?",
+        "Can I remove an item from my order?",
+        "How long do I have to cancel an order?"
       ]
     },
     {
       "article_id": "3c2cf5bd-cebb-575a-9824-5ac0339e72ab",
       "title": "Tent and shelter warranty",
+      "category": "products",
       "body": "Timberwick tents and shelters have a 2-year warranty against defects in materials and workmanship, including broken poles, failed seams, and broken zippers. Damage from wear, fire, or animals is not covered. Send a photo of the problem with your order number to start a warranty claim.",
       "questions": [
         "What is the warranty on tents?",
         "My tent pole broke, is it covered?",
         "The zipper on my tent is broken",
         "How do I make a warranty claim on my tent?",
-        "Is my tent seam leaking covered under warranty?"
+        "Is my tent seam leaking covered under warranty?",
+        "Will you repair or replace a defective tent?",
+        "My tent is leaking, is that a warranty issue?",
+        "Does the warranty cover a ripped tent seam?",
+        "How long is the warranty on a shelter?"
       ]
     },
     {
       "article_id": "c1db73fe-64e6-5186-a57d-d42b5b009dd9",
       "title": "Choosing a sleeping bag temperature rating",
+      "category": "products",
       "body": "Sleeping bag ratings list a comfort temperature and a lower limit. Pick a bag whose comfort rating is at least 10 degrees colder than the coldest night you expect. Down bags pack smaller, while synthetic bags stay warmer when wet.",
       "questions": [
         "What sleeping bag temperature rating do I need?",
         "How do I pick a sleeping bag?",
         "What does the comfort rating on a sleeping bag mean?",
         "Should I get a down or synthetic sleeping bag?",
-        "Which sleeping bag is warm enough?"
+        "Which sleeping bag is warm enough?",
+        "How warm of a sleeping bag do I need for winter camping?",
+        "What do sleeping bag degree ratings mean?"
       ]
     },
     {
       "article_id": "152beb45-6a66-57ef-93ce-3c386685117c",
       "title": "Backpack sizing",
+      "category": "products",
       "body": "Backpacks are sized by torso length, not height. Measure from the bony bump at the base of your neck to the top of your hip bones. Small fits 15 to 17 inches, medium fits 17 to 19 inches, and large fits 19 to 21 inches.",
       "questions": [
         "What size backpack do I need?",
         "How do I measure my torso for a pack?",
         "How should a hiking backpack fit?",
         "Which backpack size is right for me?",
-        "How are packs sized?"
+        "How are packs sized?",
+        "How do I know what pack size fits me?",
+        "Is my backpack the right size?",
+        "What torso length fits a medium pack?"
       ]
     },
     {
       "article_id": "897a4450-d877-5b1f-b3ab-d5efbbb422bd",
       "title": "Hiking boot sizing and break-in",
+      "category": "products",
       "body": "Try boots on in the afternoon with the socks you plan to hike in. Leave about a finger's width of space at the toe. Break in new boots on short walks for one to two weeks before a long trip.",
       "questions": [
         "What size hiking boots should I buy?",
         "How should hiking boots fit?",
         "How do I break in new boots?",
         "Do hiking boots run small?",
-        "My new boots give me blisters"
+        "My new boots give me blisters",
+        "Should I size up for hiking boots?",
+        "How tight should hiking boots be?",
+        "How do I keep new boots from hurting my feet?"
       ]
     },
     {
       "article_id": "1b0d2d0b-58bb-539a-8055-7a330a5c2114",
       "title": "Gear rental program",
+      "category": "products",
       "body": "Tents, sleeping bags, backpacks, and stoves can be rented by the weekend or by the week at participating stores. Reserve online at least 3 days ahead. A refundable deposit is charged at pickup.",
       "questions": [
         "Can I rent camping gear?",
         "Do you rent tents?",
         "How does gear rental work?",
         "How much does it cost to rent a backpack?",
-        "Can I reserve rental equipment?"
+        "Can I reserve rental equipment?",
+        "Can I borrow gear for a camping trip?",
+        "How much is the rental deposit?",
+        "Can I rent equipment for a week?",
+        "Can I rent cooking equipment?"
       ]
     },
     {
       "article_id": "77bf2056-6fc7-5229-8b8a-ce580f5f7c4e",
       "title": "Store hours and locations",
+      "category": "general",
       "body": "Most Timberwick Outfitters stores are open 9 AM to 9 PM Monday through Saturday and 10 AM to 6 PM on Sunday. Use the Store Locator page to find hours and directions for a specific store.",
       "questions": [
         "What are your store hours?",
         "When are you open?",
         "Where is the nearest store?",
         "Are you open on Sunday?",
-        "How do I find a store near me?"
+        "How do I find a store near me?",
+        "Are stores open on weekends?",
+        "What are your hours today?",
+        "Where are your stores located?"
       ]
     },
     {
       "article_id": "56c491e6-961e-5bb6-b6d4-ae19ebfaf745",
       "title": "Price match policy",
+      "category": "general",
       "body": "We match the price of an identical in-stock item from a major outdoor retailer within 14 days of your purchase. Contact us with a link to the lower price. Auction sites, clearance sales, and coupons are not eligible.",
       "questions": [
         "Do you price match?",
@@ -158,36 +222,51 @@
         "Can you match a lower price?",
         "The price dropped after I bought it",
         "What is your price match policy?",
-        "Another store sells this for less"
+        "Another store sells this for less",
+        "Do you match other stores' prices?",
+        "Can I get the difference back if the price drops?",
+        "Do you beat competitor prices?"
       ]
     },
     {
       "article_id": "427ff997-4a37-56ec-97f0-4d2ebdd1e4e8",
       "title": "Damaged or missing items",
+      "category": "orders",
       "body": "If an item arrives damaged or a piece is missing, report it from the Orders page within 7 days of delivery and include a photo. We will ship a replacement at no cost or issue a refund.",
       "questions": [
         "My order arrived damaged",
         "A part is missing from my order",
         "I received the wrong item",
         "The box was broken when it arrived",
-        "Something is missing from my package"
+        "Something is missing from my package",
+        "My order arrived broken",
+        "An item in my order was damaged in shipping",
+        "The package was crushed and the item is broken",
+        "I'm missing an item from my shipment",
+        "You sent me the wrong product"
       ]
     },
     {
       "article_id": "11227910-e038-52f5-9e8e-0c3b64a851bf",
       "title": "Trailhead Rewards membership",
+      "category": "general",
       "body": "Trailhead Rewards is free to join. Members earn 1 point per dollar spent, and every 100 points becomes a $5 reward. Members also get early access to sales and free standard shipping on every order.",
       "questions": [
         "How does the rewards program work?",
         "How do I earn points?",
         "Is the membership free?",
         "What do I get as a rewards member?",
-        "How do I use my reward points?"
+        "How do I use my reward points?",
+        "How do I spend my points?",
+        "How do I join Trailhead Rewards?",
+        "What are rewards points worth?",
+        "How do rewards points turn into rewards?"
       ]
     },
     {
       "article_id": "9b866f46-22d2-5c76-8ebb-bae899e10472",
       "title": "Shipping restrictions for stove fuel",
+      "category": "orders",
       "body": "Stove fuel canisters and other hazardous materials can only ship by ground to addresses in the lower 48 states. They cannot ship by air, to PO boxes, or internationally. You can also buy fuel in any store.",
       "questions": [
         "Can you ship fuel canisters?",
@@ -196,7 +275,264 @@
         "Can fuel ship to a PO box?",
         "Why is my camp stove fuel ground shipping only?",
         "Can I order butane or propane canisters online?",
-        "Can fuel be shipped by air or overnight?"
+        "Can fuel be shipped by air or overnight?",
+        "Can I get fuel shipped to Hawaii?",
+        "Why are fuel canisters ground shipping only?",
+        "Can you ship hazardous materials?"
+      ]
+    },
+    {
+      "article_id": "c479ac92-971e-5024-80d8-c01d8086b5c2",
+      "title": "Exchanges",
+      "category": "returns",
+      "body": "To exchange an item for a different size or color, start a return for the original item and place a new order for the one you want. In a store, exchanges are handled on the spot when the item is in stock. Replacement orders ship free with standard shipping.",
+      "questions": [
+        "How do I exchange an item?",
+        "Can I swap this for a different size?",
+        "I want a different color, can I exchange it?",
+        "Do exchanges ship free?",
+        "Can I exchange something in the store?",
+        "Can I trade an item for a different size?",
+        "These don't fit, can I swap them for another size?",
+        "How do I exchange a product for a different length or color?",
+        "Can I get a different size instead of a refund?",
+        "Can I exchange an online order?"
+      ]
+    },
+    {
+      "article_id": "c98ad903-21d4-5f97-bcf9-f236f0e381f8",
+      "title": "Returning a gift",
+      "category": "returns",
+      "body": "Gifts can be returned within 60 days with the gift receipt or the order number. The refund is issued as a Timberwick gift card, so the buyer is not notified. Without a receipt, a store can look up the purchase with the buyer's email or phone number.",
+      "questions": [
+        "How do I return a gift?",
+        "Can I return a present without a receipt?",
+        "Someone gave me this as a gift, can I return it?",
+        "Will the person who bought my gift find out I returned it?",
+        "Do you give gift receipts?",
+        "I got this as a present, how do I return it?",
+        "How do I return something someone bought me?",
+        "Can I return a gift that doesn't fit?",
+        "Can I return a present for store credit?",
+        "Do I need a gift receipt to make a return?"
+      ]
+    },
+    {
+      "article_id": "54f5fa2e-caea-5918-935d-8b629266fb95",
+      "title": "Holiday return extension",
+      "category": "returns",
+      "body": "Items bought between November 1 and December 24 can be returned until January 31 of the following year. The normal condition rules in our return policy still apply.",
+      "questions": [
+        "Is there an extended holiday return period?",
+        "Can I return a Christmas present in January?",
+        "What is the holiday return deadline?",
+        "I bought this in November, when is the last day to return it?",
+        "Do holiday purchases get extra time for returns?",
+        "Do you extend the return window for the holidays?",
+        "Can I return holiday purchases after the normal return window?",
+        "Is the return period longer around Christmas?",
+        "What is the return deadline for gifts bought in December?"
+      ]
+    },
+    {
+      "article_id": "ccc6a2ea-9a4e-5e57-9e06-a2493d8ca50e",
+      "title": "Gift cards",
+      "category": "general",
+      "body": "Timberwick gift cards never expire and have no fees. Check your balance on the Gift Cards page or at any register. Gift cards work online and in stores but cannot be exchanged for cash except where the law requires it. A lost card can be replaced with the original receipt.",
+      "questions": [
+        "Do gift cards expire?",
+        "How do I check my gift card balance?",
+        "Can I use a gift card online?",
+        "I lost my gift card, can it be replaced?",
+        "Can I get cash back for a gift card?",
+        "Does a gift card ever expire?",
+        "Is there an expiration date on gift cards?",
+        "Do gift cards have fees?",
+        "Where do I check what's left on a gift card?"
+      ]
+    },
+    {
+      "article_id": "ada61be7-7e69-53b2-978d-fea672eef2ca",
+      "title": "Accepted payment methods",
+      "category": "general",
+      "body": "We accept Visa, Mastercard, American Express, Discover, PayPal, Apple Pay, Google Pay, and Timberwick gift cards. An online order can be split between one gift card and one other payment method. Pay-over-time with Affirm is available on orders over $50.",
+      "questions": [
+        "What payment methods do you accept?",
+        "Do you take PayPal?",
+        "Can I pay with Apple Pay?",
+        "Can I split my payment between two cards?",
+        "Can I pay in installments?",
+        "Which credit cards do you take?",
+        "Can I pay with a digital wallet?",
+        "Do you accept Discover?",
+        "What forms of payment can I use?"
+      ]
+    },
+    {
+      "article_id": "e49cfdfa-b501-5349-94d7-cc6361e0a2ee",
+      "title": "International shipping",
+      "category": "orders",
+      "body": "We ship to Canada and Mexico for a flat $20 with tracking, and delivery takes 7 to 14 business days. Duties and taxes are collected at checkout, so there are no surprise fees on delivery. We do not ship to other countries or to freight forwarders.",
+      "questions": [
+        "Do you ship internationally?",
+        "Can you ship to Canada?",
+        "Do you deliver to Mexico?",
+        "Will I pay customs fees on an international order?",
+        "Do you ship to Europe?",
+        "What are your international shipping rates?",
+        "How long does shipping to Canada take?",
+        "Do you ship to other countries?",
+        "Do I pay duties or taxes on an order to Canada or Mexico?"
+      ]
+    },
+    {
+      "article_id": "6e0cee54-0cae-5050-8959-d6aa4b1e51a7",
+      "title": "Buy online, pick up in store",
+      "category": "orders",
+      "body": "Choose Pick Up in Store at checkout to collect your order for free. Most orders are ready within 2 hours, and we email you when yours is ready. Bring a photo ID and your order number. Pickup orders are held for 7 days.",
+      "questions": [
+        "Can I pick up my online order in a store?",
+        "How does in-store pickup work?",
+        "How long until my pickup order is ready?",
+        "What do I need to bring to pick up my order?",
+        "How long will the store hold my pickup order?",
+        "Can I order online and pick up in person?",
+        "Is curbside or in-store pickup available?",
+        "When will my store pickup order be ready?"
+      ]
+    },
+    {
+      "article_id": "5a8f4774-f70b-5852-a6bc-afe62ec3f86b",
+      "title": "Lost or stolen package",
+      "category": "orders",
+      "body": "If tracking says delivered but you cannot find the package, check with neighbors and wait 24 hours, since carriers sometimes mark packages delivered early. If it still has not arrived, report it from the Orders page within 14 days of the delivery date. We will open a claim with the carrier and send a replacement or a refund.",
+      "questions": [
+        "Tracking says delivered but I never got my package",
+        "I think my package was stolen",
+        "My package was marked delivered but it is not here",
+        "What do I do if my package is lost?",
+        "The carrier lost my order",
+        "My package says delivered but I can't find it",
+        "My order never arrived but says delivered",
+        "Someone took my package",
+        "How do I report a missing delivery?"
+      ]
+    },
+    {
+      "article_id": "bc05af38-2d9b-58c1-b54b-30869934dcd9",
+      "title": "Backorders and preorders",
+      "category": "orders",
+      "body": "Backordered and preorder items show an expected ship date on the product page and in your order confirmation. You are not charged until the item ships. If the date moves by more than 2 weeks, we email you so you can keep or cancel the order.",
+      "questions": [
+        "What does backordered mean?",
+        "When will my backordered item ship?",
+        "Am I charged for a preorder right away?",
+        "Can I preorder an item that is out of stock?",
+        "My item is on backorder, can I cancel it?",
+        "When do I get charged for a backorder?",
+        "Is my card charged before an item ships?",
+        "Can I order something that's backordered?",
+        "How long do backorders take?"
+      ]
+    },
+    {
+      "article_id": "04558731-550d-5137-9cf0-148fca6c53d7",
+      "title": "Gear repair service",
+      "category": "products",
+      "body": "Our in-store repair shop replaces zippers and buckles, patches holes in tents and jackets, and resoles hiking boots, including gear bought somewhere else. Most repairs take 1 to 2 weeks, and you get a free estimate before any work starts.",
+      "questions": [
+        "Do you repair gear?",
+        "Can you resole my hiking boots?",
+        "Can you patch a hole in my jacket?",
+        "How much does a repair cost?",
+        "Do you fix gear I bought at another store?",
+        "Do you do boot resoling?",
+        "Can you replace a broken buckle on my pack?",
+        "Is there a repair shop in your stores?",
+        "Can you mend a tear in my tent?"
+      ]
+    },
+    {
+      "article_id": "dfc0780a-77e3-521e-ada8-fad3231fb7a0",
+      "title": "Product warranty for other gear",
+      "category": "products",
+      "body": "Timberwick-brand gear other than tents has a 1-year warranty against defects in materials and workmanship. Other brands are covered by their manufacturer's warranty, and we can help you file the claim. Normal wear, misuse, and accidents are not covered.",
+      "questions": [
+        "What is the warranty on a backpack?",
+        "Does my jacket have a warranty?",
+        "Is my camp stove covered by a warranty?",
+        "How do I file a warranty claim for another brand?",
+        "Is there a warranty on sleeping bags?",
+        "What does the Timberwick warranty cover besides tents?",
+        "Is there a warranty on boots?",
+        "My pack broke, is it under warranty?",
+        "How long is the warranty on Timberwick-brand products?"
+      ]
+    },
+    {
+      "article_id": "cdf895cc-68cc-5b56-afb9-47fca37ba6dc",
+      "title": "Military, student, and teacher discount",
+      "category": "general",
+      "body": "Active duty military, veterans, students, and teachers get 10% off full-price items in stores and online after verifying through ID.me on the Discounts page. The discount cannot be combined with other coupons or used on gift cards.",
+      "questions": [
+        "Do you have a military discount?",
+        "Is there a student discount?",
+        "Do teachers get a discount?",
+        "Do veterans get a discount?",
+        "How do I verify for a discount?",
+        "Do you offer discounts for military members?",
+        "Can I get a discount with a student ID?",
+        "How do I get the ID.me discount?"
+      ]
+    },
+    {
+      "article_id": "aca4f29c-9cad-5d8a-86fd-968c1fdf2c60",
+      "title": "Caring for waterproof gear",
+      "category": "products",
+      "body": "Wash waterproof jackets with a technical cleaner, not regular detergent or fabric softener, then tumble dry on low to restore the water-repellent finish. If water stops beading up, apply a spray-on DWR treatment. Always store tents completely dry to prevent mildew.",
+      "questions": [
+        "How do I wash my rain jacket?",
+        "My jacket is not waterproof anymore",
+        "How do I clean a tent?",
+        "How do I restore the waterproofing on my gear?",
+        "Can I put my waterproof jacket in the dryer?",
+        "How should I clean my rain gear?",
+        "Water doesn't bead up on my jacket anymore",
+        "How do I care for a Gore-Tex jacket?",
+        "How do I keep my tent from getting mildew?"
+      ]
+    },
+    {
+      "article_id": "f8230f96-d2e0-5265-b6c6-7ad424817825",
+      "title": "Classes and events",
+      "category": "general",
+      "body": "Stores host free clinics on topics like backpacking basics, map and compass, and bike maintenance, plus paid guided trips. Sign up on the Events page. Trailhead Rewards members get early registration.",
+      "questions": [
+        "Do you offer classes?",
+        "Are there any events at my store?",
+        "How do I sign up for a clinic?",
+        "Do you run guided trips?",
+        "Do you teach map and compass skills?",
+        "Do you host workshops or outdoor classes?",
+        "Are there free clinics at the store?",
+        "Can I take a class on backpacking basics?",
+        "What events are coming up?"
+      ]
+    },
+    {
+      "article_id": "df2999d6-52d6-5aae-a5d0-769e40bbfb52",
+      "title": "Order confirmation email",
+      "category": "orders",
+      "body": "Order confirmation emails are sent within 15 minutes of checkout. Check your spam folder and make sure the email address on your account is correct. Every order is also listed on the Orders page.",
+      "questions": [
+        "I did not get an order confirmation email",
+        "Where is my order confirmation?",
+        "How do I know my order went through?",
+        "I never received a receipt email",
+        "Did my order get placed?",
+        "How can I tell if my order was placed?",
+        "I didn't get an email after I checked out",
+        "My order confirmation is missing"
       ]
     }
   ]

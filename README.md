@@ -1,186 +1,177 @@
 Authors: Jacob Wills-Brennan, Luke Vogel, Belqis Wahidi
 
-# Timberwick Support Assistant
+# Timberwick Support
 
-An AI customer service platform for Timberwick Outfitters, a fictional outdoor and camping gear
-store. Customers ask questions in a chat, the AI answers from an approved knowledge base, and
-anything the AI can't answer confidently is handed to a human agent as a support ticket.
+[![CI](https://github.com/lvogel2-umgc/timberwick-support-cmsc495/actions/workflows/ci.yml/badge.svg)](https://github.com/lvogel2-umgc/timberwick-support-cmsc495/actions/workflows/ci.yml)
 
-This is the Alpha release. It covers the core flow end to end through the API. There is no
-user interface yet; the built-in Swagger page at `/docs` is used to try it out.
+AI-assisted customer support for Timberwick Outfitters, a fictional outdoor and camping gear
+retailer. Customers chat with an assistant that answers only from approved help articles and
+from their own order and rewards records. When the assistant is not confident, or the customer
+asks for a person, the conversation becomes a ticket in the right agent queue, and a support
+agent replies in the same chat.
 
-> **Project history:** This project began as SkillPath AI, a workforce training recommender, and moved to this customer service platform starting with our Unit 3 design specification.
+**Release 1.0.0** (CMSC 495 Team 3 final project). See [CHANGELOG.md](CHANGELOG.md).
 
-## What works in the Alpha
+> **Project history:** This project began as SkillPath AI, a workforce training recommender,
+> and moved to this customer service platform starting with our Unit 3 design specification.
 
-- Login with hashed passwords and short-lived bearer tokens, with customer and agent roles
-- Customers chat with the AI and can continue a conversation across messages
-- The AI answers from 16 approved help articles and cites the article it used
-- Automatic escalation to a ticket when the customer asks for a person, asks for an account
-  change, or the AI's confidence is too low
-- Safe fallback: if the AI fails, the customer gets a ticket instead of an error
-- Agents list tickets, filter by status, and assign or resolve them
-- One consistent error format across every endpoint
-- CI on every push: lint, format check, 59 tests with a 90% coverage minimum, and an AI
-  quality check
+## Features
 
-## Tech stack
+**Customers**
+- Web chat with conversation history, suggested questions, and a help center
+- Answers cite the approved article they came from, with a calibrated confidence score
+- Personal answers about order status and Trailhead Rewards points, from the CRM
+- "Talk to a person" at any time; agent replies appear live in the same chat
+- Rate any answer as helpful or not helpful; sign up for a new account
 
-Python 3.12, FastAPI, SQLAlchemy, SQLite (PostgreSQL planned), scikit-learn, PyJWT, pytest, ruff
+**Support agents and leads**
+- Ticket queues (general, orders, returns, products, accounts) with priorities
+- Full conversation transcript plus the customer's orders and rewards on one screen
+- Claim, release, transfer, reply, and resolve tickets
+- Knowledge base editor with a two-person approval rule; approved changes reach the
+  assistant immediately, with no restart
+- Insights dashboard: automation rate, escalation reasons, helpful rate, latency, workload
 
-## Setup
+**AI**
+- Hybrid retrieval (character n-gram and stemmed word TF-IDF) over 31 approved articles
+- Platt-scaled confidence calibration: 0.60 means about a 60% chance the cited article is right
+- Rules plus an intent classifier for handoffs, account changes, and small talk
+- Optional grounded generation with Claude (`AI_REPLY_MODE=claude`), with citation checks,
+  personal-data redaction, and automatic fallback to the approved article text
+- Held-out evaluation gate in CI: 83% answer accuracy, 3% wrong-article rate, 100% escalation
+  recall ([docs/ai.md](docs/ai.md))
 
-Requires Python 3.12 or newer.
+**Platform**
+- FastAPI, SQLAlchemy 2, Alembic migrations, SQLite or PostgreSQL
+- Short-lived JWT access tokens with rotating refresh tokens in an HttpOnly cookie
+- Rate limiting, request de-duplication, AI timeouts, strict Content Security Policy
+- 203 automated tests, 96% branch coverage, Docker image, GitHub Actions CI/CD
+
+## Quick start
+
+Requires Python 3.12 or newer ([python.org/downloads](https://www.python.org/downloads/); on
+Windows, tick "Add python.exe to PATH" in the installer).
+
+### Easiest: double-click
+
+Download or clone the repository, then double-click:
+
+| Windows | macOS |
+|---|---|
+| **`easystart.bat`** | **`easystart.command`** |
+
+The first start installs everything into a private `.venv` folder and takes a minute or two;
+later starts take a few seconds. The site opens at **http://localhost:8000** with demo accounts
+and sample conversations loaded. Keep the window open while you use the site; close it (or
+press Ctrl+C) to stop. If port 8000 is busy, the next free port is used and shown. To wipe the
+demo data and start fresh, run `easystart.bat --reset` (or `./easystart.command --reset`).
+
+If macOS says the file can't be opened, right-click it and choose **Open**, or allow it in
+**System Settings > Privacy & Security**. You can also run `bash easystart.command` in
+Terminal (this works on Linux too).
+
+### Manual setup
+
+Full instructions, including Docker and PostgreSQL, are in [docs/install.md](docs/install.md).
 
 **Windows (PowerShell)**
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 copy .env.example .env
+python -m app.seed --sample-data
+uvicorn app.main:create_app --factory --reload
 ```
 
 **macOS / Linux**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 cp .env.example .env
-```
-
-Open `.env` and set `SECRET_KEY` to a long random string.
-
-## Run it
-
-```bash
-python -m app.seed
+python -m app.seed --sample-data
 uvicorn app.main:create_app --factory --reload
 ```
 
-`python -m app.seed` only needs to be run once. It creates these demo accounts:
+Open **http://localhost:8000** and pick a demo account on the sign-in page:
 
-| Role | Email | Password |
-|---|---|---|
-| Customer | `customer@timberwickexample.com` | `customer-demo-pass` |
-| Agent | `agent@timberwickexample.com` | `agent-demo-pass` |
+| Role | Email | Password | Lands in |
+|---|---|---|---|
+| Customer (orders and rewards in the demo CRM) | `customer@timberwickexample.com` | `customer-demo-pass` | Chat |
+| Customer (backordered order, no rewards) | `sam@timberwickexample.com` | `customer-demo-pass` | Chat |
+| Support agent | `agent@timberwickexample.com` | `agent-demo-pass` | Agent console |
+| Support lead (admin) | `lead@timberwickexample.com` | `lead-demo-pass` | Agent console |
 
-Leave the terminal open while you use the app. Press **Ctrl+C** in it to stop the server.
+Interactive API documentation is at **http://localhost:8000/docs**.
 
-## Demo walkthrough
+Or run the production-like stack (app plus PostgreSQL) with Docker:
 
-Open http://127.0.0.1:8000/docs in your browser. Every endpoint works the same way on this page:
-click the endpoint's row to open it, click **Try it out**, fill in the boxes, click the blue
-**Execute** button, then scroll down to **Server response** to see the result.
+```bash
+docker compose up --build
+```
 
-### Part 1: Customer
+## Try it
 
-**Step 1. Log in as the customer.**
-Open `POST /api/v1/auth/login` and click **Try it out**. The request body is already filled in
-with the customer account. Click **Execute**. In the response body, copy the long
-`access_token` value (only the text inside the quotes).
+1. Sign in as the **customer** and ask "When will TW-10482 arrive?" (answered from the CRM),
+   then "How long do refunds take?" (answered from an approved article, with a citation).
+2. Ask "Do you sell kayaks?". No approved article covers it, so it becomes a ticket.
+3. Sign out, sign in as the **agent**, open the ticket, and reply. Sign back in as the
+   customer: the reply is in the chat.
+4. As the agent, open **Knowledge base**, create a "Kayak rentals" article. Sign in as the
+   **lead** and approve it. Ask the kayak question again: the assistant now answers it.
 
-**Step 2. Tell the page who you are.**
-Click the **Authorize** button with the lock icon at the top right. Paste the token into the
-**Value** box, click **Authorize**, then **Close**. Every request you make now is sent as the
-customer.
+The [user manual](docs/user-manual.md) walks through every screen.
 
-**Step 3. Ask a question the AI can answer.**
-Open `POST /api/v1/chat/messages`, click **Try it out**, and click **Execute**. The prefilled
-question asks about a broken tent zipper. You should see:
-- `reply`: the tent warranty article
-- `confidence`: about 0.52
-- `cited_article_ids`: the ID of the article the answer came from
-- `escalated`: `false`
-
-Copy the `conversation_id` value. You need it for Steps 4 and 5.
-
-**Step 4. Ask for a person.**
-Stay in the same endpoint. Above the request body there is an **Examples** dropdown. Choose
-**Ask for a person (paste your conversation_id)**. In the request body, replace
-`PASTE-CONVERSATION-ID-HERE` with your conversation ID (keep the quotes), then click
-**Execute**. You should see `escalated: true`, a `ticket_id`, and a reply that includes the
-ticket number.
-
-**Step 5. View the whole conversation.**
-Open `GET /api/v1/conversations/{conversation_id}`, click **Try it out**, paste the
-conversation ID into the `conversation_id` box, and click **Execute**. You should see all four
-messages in order and a `status` of `escalated`.
-
-**Optional: try the other examples.**
-In `POST /api/v1/chat/messages`, pick these from the **Examples** dropdown and click **Execute**:
-- **New question with no approved answer** (`Do you sell kayaks?`) escalates because no
-  approved article covers it
-- **New question that needs an account change** (`I forgot my password`) escalates because
-  account changes need a person
-
-You can also type your own question in place of the message text.
-
-### Part 2: Agent
-
-**Step 6. Log in as the agent.**
-Open `POST /api/v1/auth/login` again and click **Try it out**. In the **Examples** dropdown,
-choose **Demo agent account**. Click **Execute** and copy the new `access_token`.
-
-**Step 7. Switch to the agent.**
-Click **Authorize**, click **Logout**, paste the agent token into **Value**, click
-**Authorize**, then **Close**.
-
-**Step 8. See the ticket queue.**
-Open `GET /api/v1/agent/tickets`, click **Try it out**, leave the boxes empty, and click
-**Execute**. Your ticket from Step 4 is listed with `status: open` and the reason
-`customer_requested_agent`. Copy its `ticket_id`.
-
-**Step 9. Resolve the ticket.**
-Open `PATCH /api/v1/agent/tickets/{ticket_id}`, click **Try it out**, paste the ticket ID into
-the `ticket_id` box, and click **Execute**. The prefilled body sets the status to `resolved`.
-The response shows the ticket with `status: resolved`.
-
-### If something goes wrong
-
-- **`invalid_credentials` when logging in:** stop the server, delete `support.db`, run
-  `python -m app.seed` again, and restart the server.
-- **`unauthenticated` or `token_expired`:** tokens last 30 minutes. Log in again and repeat the
-  Authorize step.
-- **`forbidden`:** you are authorized as the wrong role. Customers can only chat, and agents can
-  only use the ticket endpoints.
-
-## Run the tests
+## Run the checks
 
 ```bash
 ruff check .
 ruff format --check .
-pytest -v --cov=app --cov-fail-under=90
+pytest --cov=app                  # 90% minimum, enforced
+python -m app.ai.evaluate         # AI quality on the held-out set
+python scripts/benchmark.py       # latency and throughput under concurrent load
 ```
 
-`tests/test_ai_quality.py` scores the AI on 30 questions that are not in the knowledge base.
-CI fails if answer accuracy drops below 80%, escalation recall drops below 90%, or more than
-15% of answers cite the wrong article. Current results: 85% accuracy, 100% escalation recall,
-10% wrong-article rate.
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/install.md](docs/install.md) | Installation, configuration, Docker, PostgreSQL, deployment |
+| [docs/user-manual.md](docs/user-manual.md) | How customers, agents, and leads use the app |
+| [docs/api.md](docs/api.md) | REST API reference |
+| [docs/architecture.md](docs/architecture.md) | Modules, request flow, data model, security design |
+| [docs/ai.md](docs/ai.md) | Retrieval, calibration, intents, generation, and evaluation results |
+| [docs/quality.md](docs/quality.md) | Test coverage, benchmarks, code review, and quality metrics |
+| [docs/ci-cd.md](docs/ci-cd.md) | CI/CD pipeline, releases, and deployment |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branching, commits, code review checklist |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [TECH_DEBT.md](TECH_DEBT.md) | What the Alpha deferred, what 1.0 fixed, and what remains |
 
 ## Project layout
 
-| Path | Purpose |
-|---|---|
-| `app/main.py` | Creates the app and connects all modules |
-| `app/auth.py` | Login, tokens, password hashing, role checks |
-| `app/conversations.py` | Chat endpoints; connects the AI and ticket modules |
-| `app/orchestrator.py` | Decides whether to answer or escalate |
-| `app/retriever.py` | Searches the knowledge base with scikit-learn |
-| `app/tickets.py` | Ticket creation and agent ticket endpoints |
-| `app/models.py`, `app/database.py` | Database tables and connection |
-| `app/schemas.py`, `app/errors.py` | API contracts and the shared error format |
-| `app/config.py` | Settings from environment variables |
-| `app/seed.py` | Creates the demo accounts |
-| `data/knowledge_base.json` | Approved help articles (Author: Belqis Wahidi) |
-| `docs/architecture.md` | Module diagram, data model, Alpha scope |
-| `docs/api.md` | Endpoint and interface specification |
-| `TECH_DEBT.md` | Known shortcuts in this release and how they will be fixed |
+| Path | Purpose | Owner |
+|---|---|---|
+| `app/main.py` | Creates the app and wires every module together | Jacob, Luke |
+| `app/auth.py`, `app/rate_limit.py`, `app/security.py` | Login, tokens, roles, rate limits, security headers | Luke |
+| `app/schemas.py`, `app/errors.py` | API contracts and the shared error format | Luke |
+| `app/crm.py` | Read-only CRM adapter with permitted fields only | Luke |
+| `app/conversations.py` | Chat endpoints; connects the AI, CRM, and tickets | Jacob, Belqis |
+| `app/tickets.py`, `app/metrics.py`, `app/presenters.py` | Agent queues, tickets, dashboard metrics | Jacob |
+| `app/models.py`, `app/database.py`, `migrations/` | Data model, connections, Alembic migrations | Jacob |
+| `app/config.py`, `app/seed.py` | Settings and demo data | Jacob |
+| `app/ai/` | Retrieval, calibration, intents, generation, privacy, evaluation | Belqis |
+| `app/articles.py`, `app/feedback.py` | Knowledge base management and answer feedback | Belqis |
+| `app/web/` | Web UI (vanilla JavaScript modules, no build step) | Luke, Jacob, Belqis |
+| `data/` | Knowledge base, calibration and evaluation sets, rules, demo CRM | Belqis, Luke |
+| `tests/` | 203 tests across unit, API, end-to-end, migration, and AI quality | All |
+| `scripts/benchmark.py` | Load benchmark | Jacob |
+| `Dockerfile`, `docker-compose.yml`, `.github/workflows/` | Container and CI/CD | Jacob |
 
-## Planned for the final release
+## Team
 
-- Customer and agent web interface
-- Feedback endpoint so customers can rate answers
-- Calibrated AI confidence and more knowledge base articles
-- PostgreSQL with database migrations
-- Agent queues, rate limiting, and request ID deduplication
-- CRM adapter for customer account lookups
+| Member | Role | Responsibilities | Contributions to 1.0 |
+|---|---|---|---|
+| Jacob Wills-Brennan | **Lead Architect** | Creating and coordinating system diagrams and defining the overall architecture | Modular monolith design and architecture diagrams, data model and migrations, ticket queues and routing, metrics, CI/CD pipeline and Docker image, performance benchmarks |
+| Luke Vogel | **Interface Designer** | Defining API specifications, component interfaces, and communication between system components | REST API specification and documentation, request, response, and error formats, authentication and token flow, CRM adapter interface, web UI and chat, user manual |
+| Belqis Wahidi | **Integration Lead** | Planning AI feature integration and ensuring compatibility between the AI engine and the application | AI pipeline integration (intent detection, retrieval, calibration, reply generation), knowledge base and evaluation data, AI quality gates in CI, live reload of approved articles, answer feedback |

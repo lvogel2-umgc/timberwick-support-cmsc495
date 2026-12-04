@@ -1,0 +1,57 @@
+{
+  "author": "Luke Vogel",
+  "description": "Demo CRM records for the DemoCRMAdapter. Only permitted fields are stored here: no street addresses, payment details, or birth dates. A production deployment replaces this file with an adapter for the real CRM.",
+  "version": "1.0",
+  "customers": {
+    "customer@timberwickexample.com": {
+      "display_name": "Alex Rivera",
+      "member_since": "2023-04-18",
+      "rewards": {"tier": "Summit", "points": 1240},
+      "orders": [
+        {
+          "order_number": "TW-10517",
+          "status": "processing",
+          "placed_on": "2026-12-02",
+          "carrier": null,
+          "tracking_number": null,
+          "estimated_delivery": "2026-12-09",
+          "items": ["Ridgeline 2 Tent", "Trail Stakes (8-pack)"]
+        },
+        {
+          "order_number": "TW-10482",
+          "status": "shipped",
+          "placed_on": "2026-11-27",
+          "carrier": "UPS",
+          "tracking_number": "1Z999AA10123456784",
+          "estimated_delivery": "2026-12-04",
+          "items": ["Summit 20F Down Sleeping Bag"]
+        },
+        {
+          "order_number": "TW-10391",
+          "status": "delivered",
+          "placed_on": "2026-11-02",
+          "carrier": "USPS",
+          "tracking_number": "9400111899223344556677",
+          "estimated_delivery": "2026-11-07",
+          "items": ["Cascade Trekking Poles", "Merino Hiking Socks (2-pack)"]
+        }
+      ]
+    },
+    "sam@timberwickexample.com": {
+      "display_name": "Sam Patel",
+      "member_since": null,
+      "rewards": null,
+      "orders": [
+        {
+          "order_number": "TW-10530",
+          "status": "backordered",
+          "placed_on": "2026-11-30",
+          "carrier": null,
+          "tracking_number": null,
+          "estimated_delivery": "2026-12-20",
+          "items": ["Alpine 45L Backpack"]
+        }
+      ]
+    }
+  }
+}

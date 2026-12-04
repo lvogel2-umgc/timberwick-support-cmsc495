@@ -1,0 +1,39 @@
+{
+  "author": "Belqis Wahidi",
+  "description": "Reviewed escalation and intent rules. Each pattern is a case-insensitive regular expression. Rules are checked before the intent classifier, so a matching rule always wins. Add a test in tests/test_intents.py for every new pattern.",
+  "version": "1.0",
+  "rules": {
+    "agent_request": [
+      "\\b(real|live|actual) (person|human|agent)\\b",
+      "\\bhuman\\b",
+      "\\brepresentative\\b",
+      "\\b(manager|supervisor)\\b",
+      "\\b(speak|talk|chat|connect|transfer)\\b.*\\b(agent|someone|somebody|person|people)\\b",
+      "\\bcall me\\b",
+      "\\bcall ?back\\b"
+    ],
+    "account_change": [
+      "\\bpassword\\b",
+      "\\bcredit card\\b",
+      "\\bpayment (method|info|information|details)\\b",
+      "\\b(delete|close|deactivate|cancel) my account\\b",
+      "\\b(change|update|edit)\\b.*\\b(account|email address|phone number|billing address)\\b",
+      "\\bhacked\\b",
+      "\\b(log ?in|sign ?in)\\b.*\\b(can'?t|cannot|unable|locked)\\b",
+      "\\blocked out\\b"
+    ],
+    "order_status": [
+      "\\bTW-\\d{5}\\b",
+      "\\bwhere('?s| is) my (order|package|stuff)\\b",
+      "\\b(status|update) (of|on) my (order|package)\\b",
+      "\\bmy order status\\b",
+      "\\bhas my (order|package) (shipped|arrived)\\b",
+      "\\bwhen (will|does) my (order|package)\\b"
+    ],
+    "rewards_balance": [
+      "\\bhow many (rewards |reward |trailhead )?points\\b",
+      "\\b(points|rewards) balance\\b",
+      "\\bwhat (rewards )?tier am i\\b"
+    ]
+  }
+}
