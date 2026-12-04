@@ -2,17 +2,36 @@ Authors: Jacob Wills-Brennan, Luke Vogel, Belqis Wahidi
 
 # Technical Debt Register
 
-Shortcuts we took on purpose to deliver a working Alpha, what each one will cost if left
-alone, and how we plan to fix it. Items are ordered by risk.
+Shortcuts we take on purpose, what each one costs if left alone, and how we plan to fix it.
+
+## Resolved in 1.0
+
+Every item from the Alpha register was addressed:
+
+| # | Alpha shortcut | How 1.0 resolved it | Owner |
+|---|---|---|---|
+| 1 | Confidence was raw TF-IDF similarity; threshold lowered to 0.30 | Platt-scaled calibration on a 123-question calibration set; measured threshold sweep; 0.60 shipped; wrong answers 10% → 3% ([docs/ai.md](docs/ai.md)) | Belqis Wahidi |
+| 2 | Hardcoded escalation keyword lists | Reviewed rules in `data/escalation_rules.json` plus an intent classifier | Belqis Wahidi |
+| 3 | Default secret key and demo passwords | Production refuses to start with them | Luke Vogel |
+| 4 | No rate limiting or refresh tokens | Per-IP and per-user rate limits; rotating refresh tokens with reuse detection | Luke Vogel |
+| 5 | No request de-duplication | `client_request_id` with a unique constraint and race handling | Luke Vogel |
+| 6 | SQLite with tables created at startup | Alembic migrations, PostgreSQL support tested in CI, Alpha databases upgraded in place | Jacob Wills-Brennan |
+| 7 | All agents saw all tickets | Ticket queues, agent queue permissions, admin role | Jacob Wills-Brennan |
+| 8 | Synchronous AI call with no timeout | AI runs on a bounded worker pool with a timeout and a safe fallback | Jacob Wills-Brennan |
+| 9 | Knowledge base was a JSON file loaded at startup | Articles in the database with drafts, two-person approval, and live reload | Belqis Wahidi |
+
+## Open in 1.0
+
+Ordered by risk.
 
 | # | Shortcut | Impact if not fixed | Mitigation plan | Owner |
 |---|---|---|---|---|
-| 1 | **Confidence is raw TF-IDF similarity instead of a probability.** Our design spec from unit 3 escalates below 0.70, but raw scores for correct answers are currently ~0.35 to 0.60, so the Alpha threshold is 0.30. | A threshold tuned on a small set may answer wrong questions with confidence or escalate good ones as the knowledge base grows. Two of 20 test questions currently cite the wrong article. | Grow the test set, then calibrate scores (for example with scikit-learn's `CalibratedClassifierCV`) so 0.70 means what the spec intended. Re-run `test_ai_quality.py` after every knowledge base change. | Belqis Wahidi |
-| 2 | **Escalation rules are hardcoded keyword lists** in `orchestrator.py`. | New phrasings ("can I get a manager?") slip through, and every change needs a code edit and redeploy. | Move rules to a reviewed config file, add test cases for each new phrasing, and later replace keywords with an intent classifier. | Belqis Wahidi |
-| 3 | **Default secret key and demo passwords** are used when `.env` is missing. | If deployed as-is, anyone who reads the repo could forge login tokens or sign in as the agent. | Make the app refuse to start without `SECRET_KEY` outside development, and remove default demo passwords before deployment. | Luke Vogel |
-| 4 | **No rate limiting and no refresh tokens.** | Login can be brute-forced, and users must log in again every 30 minutes. | Add per-user and per-IP rate limits (429 responses in the spec) and a refresh token flow. | Luke Vogel |
-| 5 | **No request ID deduplication.** The spec's `client_request_id` is not implemented. | A client that retries after a network error creates duplicate messages. | Add `client_request_id` to the chat request with a unique constraint and return the original result on repeats. | Luke Vogel |
-| 6 | **SQLite with tables created at startup** instead of PostgreSQL with migrations. | Schema changes would require deleting the database, and SQLite does not handle many users writing at once. | Switch to PostgreSQL and add Alembic migrations before the schema changes again. The SQLAlchemy models already work with both. | Jacob Wills-Brennan |
-| 7 | **All agents see all tickets.** There are no queues or queue permissions. | Agents could see tickets outside their area, which breaks least-privilege access in the spec. | Add a queue field to tickets and agents, and filter ticket queries by the agent's queues. | Jacob Wills-Brennan |
-| 8 | **The AI call is synchronous with no timeout.** | One slow AI call holds up the request, and under load the API slows down for everyone. | Add a timeout around `respond()` and move AI work to a background queue as described in the design spec. | Jacob Wills-Brennan |
-| 9 | **The knowledge base is a JSON file loaded at startup.** | Article updates need a restart and have no review or approval record. | Store articles in the database with an approved flag and reload the index when articles change. | Belqis Wahidi |
+| 1 | **Rate-limit counters are in process memory.** | With several replicas, each enforces its own limit, so the effective limit multiplies; counters reset on restart. | Move counters to Redis (or the database) behind the existing `RateLimiter` interface; add a test with two app instances sharing a store. | Luke Vogel |
+| 2 | **Live agent replies use polling** (every 4 s customer side, 5 s agent side). | Up to 4 s of delay, and steady background requests per open chat. | Server-sent events for conversation updates, keeping polling as a fallback for proxies that buffer streams. | Luke Vogel |
+| 3 | **The demo CRM is a JSON file.** | Real customers have no order or rewards data until a real CRM adapter exists. | Implement `CRMAdapter` for the production CRM's read API with a short cache and a timeout; the rest of the app does not change. | Luke Vogel |
+| 4 | **Lexical retrieval only.** | Questions that share no words with any article or example question are handed off even when an article covers them; this gets worse as the knowledge base grows. | Add an embedding signal to the hybrid score and a calibration feature for it; re-run the threshold sweep. | Belqis Wahidi |
+| 5 | **Small evaluation set (56 questions).** | Each answerable question is worth about 3 percentage points, so small regressions or gains are hard to see. | Grow the set from real hand-off transcripts (with personal data removed), keeping the leakage test. | Belqis Wahidi |
+| 6 | **Claude mode answer quality is not measured.** | Generated answers are validated per response, but their overall quality on the evaluation set is unknown. | Add an opt-in evaluation run in Claude mode (it costs API credits) with a grading rubric; run it before enabling Claude in production. | Belqis Wahidi |
+| 7 | **No account administration UI.** | Staff accounts and queues are created with the seed script or SQL. | Admin screens for users and queue membership, with an audit log. | Jacob Wills-Brennan |
+| 8 | **Customer reply notifications** only appear when the chat is open. | A customer who leaves the page does not know an agent replied. | Email notifications on agent reply, with an unsubscribe link. | Jacob Wills-Brennan |
+| 9 | **The calibration set must be kept in step with the knowledge base.** | New topics without calibration examples may be under- or over-confident. | When an article is approved, prompt the author for two calibration questions; track calibration error on the dashboard. | Belqis Wahidi |
